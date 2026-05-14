@@ -1,0 +1,151 @@
+/* =========================================================================
+   Propuesta B · Fresca ("Deep Tide")
+   Extensión anclada en aqua/teal · neutrales fríos · dark-mode-first robusto
+   ========================================================================= */
+
+@import url("https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&display=swap");
+
+body.proposal-b {
+  /* Neutrales fríos (light mode) */
+  --cool-50:  #F4F8FB;
+  --cool-100: #E5EFF5;
+  --cool-200: #C9DBE6;
+  --cool-300: #94AFC3;
+  --cool-400: #5E7B91;
+  --cool-500: #3D5566;
+  --cool-600: #243B4B;
+  --cool-700: #16242F;
+  --cool-800: #0E1820;
+  --cool-900: #060C11;
+
+  /* Acentos extendidos (derivados de aqua/teal/celeste) */
+  --teal-deep:   #007D7B;
+  --marine-blue: #0A6FB8;
+  --aqua-light:  #DDF5FA;
+  --aqua-glow:   #34E5E1;
+
+  /* Superficies — Light */
+  --surface-0: #FFFFFF;
+  --surface-1: var(--cool-50);
+  --surface-2: var(--cool-100);
+  --surface-3: var(--cool-200);
+
+  /* Texto */
+  --text-strong:  var(--cool-800);
+  --text-default: var(--cool-700);
+  --text-muted:   var(--cool-500);
+  --text-inverse: #FFFFFF;
+  --text-on-accent: var(--cool-800);
+  --text-on-danger: #FFFFFF;
+
+  /* Bordes */
+  --border-subtle:  rgba(36, 59, 75, .10);
+  --border-default: rgba(36, 59, 75, .22);
+
+  /* Acentos primarios */
+  --accent-primary:   var(--crab-teal);
+  --accent-secondary: var(--crab-sky);
+  --accent-soft:      var(--aqua-light);
+  --accent-strong:    var(--teal-deep);
+
+  /* Estados semánticos fríos */
+  --state-info:    var(--marine-blue);
+  --state-success: #1FB47A;
+  --state-warning: var(--crab-amber);
+  --state-danger:  #E0556D;
+
+  /* Tipografía */
+  --font-display: "Space Grotesk", "Inter", system-ui, sans-serif;
+  --font-body:    "Inter", system-ui, -apple-system, sans-serif;
+  --font-mono:    ui-monospace, "SF Mono", Menlo, monospace;
+
+  /* Shadows con tinte frío */
+  --shadow-sm: 0 1px 2px rgba(14, 24, 32, .06), 0 1px 3px rgba(14, 24, 32, .04);
+  --shadow-md: 0 6px 16px rgba(14, 24, 32, .10), 0 2px 6px rgba(14, 24, 32, .05);
+  --shadow-lg: 0 24px 40px rgba(14, 24, 32, .14), 0 6px 12px rgba(14, 24, 32, .07);
+}
+
+/* Display geométrico */
+body.proposal-b .hero__title,
+body.proposal-b .section-title,
+body.proposal-b .type-display-1,
+body.proposal-b .type-display-2,
+body.proposal-b .type-h1,
+body.proposal-b .type-h2 {
+  font-family: var(--font-display);
+  font-weight: 600;
+  letter-spacing: -0.02em;
+}
+body.proposal-b .hero__title em {
+  font-style: normal;
+  color: var(--crab-teal);
+}
+
+/* ---------- Dark mode ---------- */
+body.proposal-b:has(.theme-toggle input:checked) {
+  --surface-0: var(--cool-900);
+  --surface-1: var(--cool-800);
+  --surface-2: var(--cool-700);
+  --surface-3: var(--cool-600);
+
+  --text-strong:  #F4F8FB;
+  --text-default: #C9DBE6;
+  --text-muted:   #94AFC3;
+  --text-inverse: var(--cool-900);
+  --text-on-accent: var(--cool-900);
+
+  --border-subtle:  rgba(244, 248, 251, .08);
+  --border-default: rgba(244, 248, 251, .18);
+
+  --accent-soft:    #103A45;
+
+  --shadow-sm: 0 1px 2px rgba(0, 0, 0, .4);
+  --shadow-md: 0 6px 18px rgba(0, 0, 0, .5);
+  --shadow-lg: 0 24px 48px rgba(0, 0, 0, .6);
+}
+
+body.proposal-b:has(.theme-toggle input:checked) .theme-toggle::before { content: "☾"; }
+
+/* Glow effect dark mode */
+body.proposal-b:has(.theme-toggle input:checked) .hero::before {
+  content: "";
+  position: absolute;
+  top: -200px; left: -200px;
+  width: 600px; height: 600px;
+  background: radial-gradient(circle, rgba(0, 214, 211, .18) 0%, transparent 60%);
+  pointer-events: none;
+  z-index: -1;
+}
+body.proposal-b:has(.theme-toggle input:checked) .hero::after {
+  content: "";
+  position: absolute;
+  bottom: -200px; right: -200px;
+  width: 500px; height: 500px;
+  background: radial-gradient(circle, rgba(174, 232, 251, .12) 0%, transparent 60%);
+  pointer-events: none;
+  z-index: -1;
+}
+
+body.proposal-b .card--feature {
+  background: linear-gradient(135deg, var(--aqua-light) 0%, #EEFBFC 100%);
+}
+body.proposal-b:has(.theme-toggle input:checked) .card--feature {
+  background: linear-gradient(135deg, rgba(0,125,123,.18) 0%, rgba(10,111,184,.10) 100%);
+}
+
+/* Banner */
+body.proposal-b .banner {
+  background: linear-gradient(135deg, var(--crab-teal) 0%, var(--teal-deep) 60%, var(--marine-blue) 100%);
+  color: #fff;
+}
+body.proposal-b .banner__cta { color: var(--teal-deep); }
+
+/* Social media skin */
+body.proposal-b .sm-post {
+  background: linear-gradient(170deg, var(--crab-teal) 0%, var(--teal-deep) 100%);
+}
+body.proposal-b .sm-post__card::before {
+  background: var(--crab-sky);
+}
+body.proposal-b .sm-post__title { font-family: var(--font-display); }
+body.proposal-b .sm-post__hl { background: var(--crab-amber); color: var(--cool-800); }

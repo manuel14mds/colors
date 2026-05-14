@@ -1,0 +1,178 @@
+/* =========================================================================
+   Propuesta C · Balanceada ("Crab System")
+   Neutrales verdaderamente neutros · escalas 50→950 · sistema UI escalable
+   ========================================================================= */
+
+@import url("https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap");
+
+body.proposal-c {
+  /* Neutrales puros (escala estilo Tailwind gray) */
+  --gray-50:  #F7F7F8;
+  --gray-100: #EEEEF1;
+  --gray-200: #D6D6DC;
+  --gray-300: #B0B0B8;
+  --gray-400: #82828C;
+  --gray-500: #5C5C66;
+  --gray-600: #404049;
+  --gray-700: #2A2A31;
+  --gray-800: #1C1C22;
+  --gray-900: #0F0F14;
+
+  /* Escalas de los 7 colores institucionales */
+  --orange-50:  #FFF5EE;
+  --orange-100: #FFE5D2;
+  --orange-300: #FFB587;
+  --orange-500: var(--crab-orange);   /* #ff9452 */
+  --orange-700: #C45F2B;
+  --orange-900: #6B2F14;
+
+  --teal-50:  #DEFBFA;
+  --teal-100: var(--crab-mint);       /* #C3FEE9 */
+  --teal-300: #5BF2EE;
+  --teal-500: var(--crab-teal);       /* #00d6d3 */
+  --teal-700: #00807E;
+  --teal-900: #003F3E;
+
+  --sky-50:  #E6F5FC;
+  --sky-100: var(--crab-sky);         /* #AEE8FB */
+  --sky-500: #4FB7E3;
+  --sky-700: #1E6A8B;
+  --sky-900: #0A3447;
+
+  --amber-50:  #FFF8E2;
+  --amber-100: var(--crab-sun);       /* #FFE57E */
+  --amber-300: var(--crab-amber);     /* #FFC75B */
+  --amber-500: #E5A12A;
+  --amber-700: #8B5D14;
+  --amber-900: #422C09;
+
+  /* Superficies — Light */
+  --surface-0: #FFFFFF;
+  --surface-1: var(--gray-50);
+  --surface-2: var(--gray-100);
+  --surface-3: var(--gray-200);
+
+  /* Texto */
+  --text-strong:  var(--gray-900);
+  --text-default: var(--gray-700);
+  --text-muted:   var(--gray-500);
+  --text-inverse: #FFFFFF;
+  --text-on-accent: #FFFFFF;
+  --text-on-danger: #FFFFFF;
+
+  /* Bordes */
+  --border-subtle:  rgba(15, 15, 20, .08);
+  --border-default: rgba(15, 15, 20, .16);
+
+  /* Acentos primarios — re-usan paleta institucional */
+  --accent-primary:   var(--crab-orange);
+  --accent-secondary: var(--crab-teal);
+  --accent-soft:      var(--orange-50);
+  --accent-strong:    var(--orange-700);
+
+  /* Estados semánticos (re-usando paleta) */
+  --state-info:    var(--crab-teal);
+  --state-success: #22C55E;
+  --state-warning: var(--crab-amber);
+  --state-danger:  #EF4444;
+
+  /* Tipografía neutra */
+  --font-display: "Inter", system-ui, sans-serif;
+  --font-body:    "Inter", system-ui, -apple-system, sans-serif;
+  --font-mono:    ui-monospace, "SF Mono", Menlo, monospace;
+
+  /* Shadows neutras */
+  --shadow-sm: 0 1px 2px rgba(15, 15, 20, .06), 0 1px 3px rgba(15, 15, 20, .04);
+  --shadow-md: 0 6px 16px rgba(15, 15, 20, .08), 0 2px 6px rgba(15, 15, 20, .05);
+  --shadow-lg: 0 24px 40px rgba(15, 15, 20, .12), 0 6px 12px rgba(15, 15, 20, .06);
+}
+
+body.proposal-c .hero__title,
+body.proposal-c .section-title {
+  font-weight: 800;
+  letter-spacing: -0.03em;
+}
+body.proposal-c .hero__title em {
+  font-style: normal;
+  color: var(--crab-orange);
+  font-weight: 800;
+}
+
+/* ---------- Dark mode ---------- */
+body.proposal-c:has(.theme-toggle input:checked) {
+  --surface-0: var(--gray-900);
+  --surface-1: var(--gray-800);
+  --surface-2: var(--gray-700);
+  --surface-3: var(--gray-600);
+
+  --text-strong:  #F7F7F8;
+  --text-default: #D6D6DC;
+  --text-muted:   #B0B0B8;
+  --text-inverse: var(--gray-900);
+
+  --border-subtle:  rgba(247, 247, 248, .08);
+  --border-default: rgba(247, 247, 248, .18);
+
+  --accent-soft:    rgba(255, 148, 82, .14);
+
+  --shadow-sm: 0 1px 2px rgba(0, 0, 0, .4);
+  --shadow-md: 0 6px 18px rgba(0, 0, 0, .5);
+  --shadow-lg: 0 24px 48px rgba(0, 0, 0, .6);
+}
+
+body.proposal-c:has(.theme-toggle input:checked) .theme-toggle::before { content: "☾"; }
+
+/* Banner balanceado */
+body.proposal-c .banner {
+  background: linear-gradient(135deg, var(--crab-orange) 0%, var(--orange-700) 100%);
+}
+body.proposal-c .banner__cta { color: var(--orange-700); }
+
+/* Card feature */
+body.proposal-c .card--feature {
+  background: linear-gradient(135deg, var(--orange-50) 0%, var(--teal-50) 100%);
+  border: 1px solid var(--border-subtle);
+}
+body.proposal-c:has(.theme-toggle input:checked) .card--feature {
+  background: linear-gradient(135deg, rgba(255,148,82,.12) 0%, rgba(0,214,211,.10) 100%);
+}
+
+/* Social media skin */
+body.proposal-c .sm-post {
+  background: linear-gradient(165deg, var(--crab-orange) 0%, var(--orange-700) 100%);
+}
+body.proposal-c .sm-post__card::before {
+  background: var(--crab-teal);
+}
+body.proposal-c .sm-post__hl { background: var(--crab-amber); color: var(--gray-900); }
+
+/* Scale visualization helper */
+body.proposal-c .scale-row {
+  display: grid;
+  grid-template-columns: 120px 1fr;
+  gap: var(--s-3);
+  align-items: center;
+  margin-bottom: var(--s-3);
+}
+body.proposal-c .scale-row__label {
+  font-weight: 700;
+  font-size: 13px;
+  color: var(--text-strong);
+}
+body.proposal-c .scale-strip {
+  display: grid;
+  grid-template-columns: repeat(10, 1fr);
+  gap: 4px;
+}
+body.proposal-c .scale-strip span {
+  height: 40px;
+  border-radius: 4px;
+  display: grid;
+  place-items: end center;
+  padding-bottom: 4px;
+  font-family: var(--font-mono);
+  font-size: 9px;
+  color: rgba(0,0,0,.55);
+  font-weight: 700;
+}
+body.proposal-c .scale-strip span.is-dark { color: rgba(255,255,255,.85); }
